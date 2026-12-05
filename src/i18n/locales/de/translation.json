@@ -77,6 +77,7 @@
     "allStatuses": "Alle Status",
     "defaultOrder": "Standardreihenfolge",
     "departureTime": "Abflugzeit",
+    "arrivalTime": "Ankunftszeit",
     "status": "Status",
     "origin": "Abflugort",
     "originPlaceholder": "IATA-Code, z. B. TUN",
