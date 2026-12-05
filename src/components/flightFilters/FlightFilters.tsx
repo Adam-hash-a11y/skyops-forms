@@ -61,6 +61,7 @@ export const FlightFilters: React.FunctionComponent<Props> = ({
   const sortByOptions = [
     { value: "", label: t("flightFilters.defaultOrder") },
     { value: "departureTime", label: t("flightFilters.departureTime") },
+    { value: "arrivalTime", label: t("flightFilters.arrivalTime") },
   ];
 
   return (
