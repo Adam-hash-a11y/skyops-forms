@@ -1,5 +1,9 @@
 import styled from "styled-components";
-import { FlightStatus, type Flight } from "../../types/flightTypes";
+import {
+  FlightStatus,
+  type Flight,
+  type FlightFormData,
+} from "../../types/flightTypes";
 import { FligthCard } from "../flightCard/FlightCard";
 import { Button } from "../shared/button/Button";
 import { ButtonVariant } from "../shared/button/Button.types";
@@ -91,7 +95,7 @@ export const FlightsList = () => {
         setIsLoading(false);
       }
     };
-    fetchFlights();
+    void fetchFlights();
   }, []);
 
   const handleOpenTicketCreateModal = (flightNumber: string) => {
@@ -122,42 +126,12 @@ export const FlightsList = () => {
     (flight) => flight.flightNumber === flightToEdit,
   );
 
-  const handleSaveFlight = async (
-    flightNumber: string,
-    airline: string,
-    origin: string,
-    destination: string,
-    departureTime: string,
-    arrivalTime: string,
-    status: FlightStatus,
-    firstSeats: string,
-    businessSeats: string,
-    economySeats: string,
-  ) => {
+  const handleSaveFlight = async (data: FlightFormData) => {
     try {
       if (flightToEdit) {
-        await updateFlight(
-          flightNumber,
-          airline,
-          origin,
-          destination,
-          departureTime,
-          arrivalTime,
-          status,
-        );
+        await updateFlight(data);
       } else {
-        await createFlight(
-          flightNumber,
-          airline,
-          origin,
-          destination,
-          departureTime,
-          arrivalTime,
-          status,
-          firstSeats,
-          businessSeats,
-          economySeats,
-        );
+        await createFlight(data);
       }
       dispatch({ type: FlightFilterActionType.RESET_FILTERS });
       const flights = await getFlights();
