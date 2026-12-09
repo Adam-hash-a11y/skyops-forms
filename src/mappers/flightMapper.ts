@@ -1,4 +1,4 @@
-import type { FlightStatus } from "../types/flightTypes";
+import type { FlightFormData, FlightStatus } from "../types/flightTypes";
 
 interface FlightApi {
   _id: string;
@@ -25,50 +25,32 @@ export const mapFlightFromApi = (flight: FlightApi) => ({
   bookedSeats: flight.bookedSeats,
 });
 
-export const mapFlightToApi = (
-  flightNumber: string,
-  airline: string,
-  origin: string,
-  destination: string,
-  departureTime: string,
-  arrivalTime: string,
-  status: string,
-  firstSeats: string,
-  businessSeats: string,
-  economySeats: string,
-) => ({
-  flightNumber,
-  airline,
+export const mapFlightToApi = (data: FlightFormData) => ({
+  flightNumber: data.flightNumber,
+  airline: data.airline,
   route: {
-    origin,
-    destination,
+    origin: data.origin,
+    destination: data.destination,
   },
   schedule: {
-    departureTime,
-    arrivalTime,
+    departureTime: data.departureTime,
+    arrivalTime: data.arrivalTime,
   },
-  status: status.toLowerCase(),
-  firstSeats: Number(firstSeats),
-  businessSeats: Number(businessSeats),
-  economySeats: Number(economySeats),
+  status: data.status.toLowerCase(),
+  firstSeats: Number(data.firstSeats),
+  businessSeats: Number(data.businessSeats),
+  economySeats: Number(data.economySeats),
 });
 
-export const mapFlightUpdateToApi = (
-  airline: string,
-  origin: string,
-  destination: string,
-  departureTime: string,
-  arrivalTime: string,
-  status: string,
-) => ({
-  airline,
+export const mapFlightUpdateToApi = (data: FlightFormData) => ({
+  airline: data.airline,
   route: {
-    origin,
-    destination,
+    origin: data.origin,
+    destination: data.destination,
   },
   schedule: {
-    departureTime,
-    arrivalTime,
+    departureTime: data.departureTime,
+    arrivalTime: data.arrivalTime,
   },
-  status: status.toLowerCase(),
+  status: data.status.toLowerCase(),
 });
