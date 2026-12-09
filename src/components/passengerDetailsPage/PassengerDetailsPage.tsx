@@ -106,7 +106,7 @@ export const PassengerDetailsPage = () => {
         setIsLoading(false);
       }
     };
-    fetchPassenger();
+   void fetchPassenger();
   }, [passportNumber]);
 
   useEffect(() => {
@@ -120,7 +120,7 @@ export const PassengerDetailsPage = () => {
         toast.error((error as Error).message);
       }
     };
-    fetchTickets();
+   void fetchTickets();
   }, [passenger]);
 
   const handleOpenCancelModal = useCallback((ticketId: string) => {

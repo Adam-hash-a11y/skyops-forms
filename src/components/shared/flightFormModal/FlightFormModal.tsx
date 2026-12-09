@@ -9,23 +9,16 @@ import { FlightFormActionType } from "./action";
 import { Button } from "../button/Button";
 import { ButtonVariant } from "../button/Button.types";
 import { FormType } from "./types";
-import { type Flight, FlightStatus } from "../../../types/flightTypes";
+import {
+  type Flight,
+  type FlightFormData,
+  FlightStatus,
+} from "../../../types/flightTypes";
 import { theme } from "../../../theme/theme";
 
 interface Props {
   handleClose: () => void;
-  handleSave: (
-    flightNumber: string,
-    airline: string,
-    origin: string,
-    destination: string,
-    departureTime: string,
-    arrivalTime: string,
-    status: FlightStatus,
-    firstSeats: string,
-    businessSeats: string,
-    economySeats: string,
-  ) => void;
+  handleSave: (data: FlightFormData) => void;
   flight?: Flight;
 }
 
@@ -166,18 +159,18 @@ export const FlightFormModal: FunctionComponent<Props> = ({
   );
 
   const handleSubmit = () => {
-    handleSave(
-      state.flightNumber,
-      state.airline,
-      state.origin,
-      state.destination,
-      state.departureTime,
-      state.arrivalTime,
-      state.status,
-      state.firstSeats,
-      state.businessSeats,
-      state.economySeats,
-    );
+    handleSave({
+      flightNumber: state.flightNumber,
+      airline: state.airline,
+      origin: state.origin,
+      destination: state.destination,
+      departureTime: state.departureTime,
+      arrivalTime: state.arrivalTime,
+      status: state.status,
+      firstSeats: state.firstSeats,
+      businessSeats: state.businessSeats,
+      economySeats: state.economySeats,
+    });
   };
 
   return (

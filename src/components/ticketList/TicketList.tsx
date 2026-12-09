@@ -93,7 +93,7 @@ export const TicketList = () => {
         setIsLoading(false);
       }
     };
-    fetchTickets();
+    void fetchTickets();
   }, []);
 
   useEffect(() => {
@@ -105,7 +105,7 @@ export const TicketList = () => {
         toast.error((error as Error).message);
       }
     };
-    fetchFlights();
+    void fetchFlights();
   }, []);
 
   useEffect(() => {
@@ -117,7 +117,7 @@ export const TicketList = () => {
         toast.error((error as Error).message);
       }
     };
-    fetchPassengers();
+    void fetchPassengers();
   }, []);
 
   const handleOpenTicketCreateModal = useCallback(() => {

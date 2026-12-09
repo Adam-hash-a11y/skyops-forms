@@ -17,3 +17,16 @@ export enum FlightStatus {
   CANCELLED = "Cancelled",
   LANDED = "Landed",
 }
+
+export interface FlightFormData {
+  flightNumber: string;
+  airline: string;
+  origin: string;
+  destination: string;
+  departureTime: string;
+  arrivalTime: string;
+  status: FlightStatus;
+  firstSeats?: string;
+  businessSeats?: string;
+  economySeats?: string;
+}

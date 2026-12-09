@@ -152,7 +152,7 @@ export const Header = () => {
     languages[0];
 
   const handleLanguageChange = (code: string) => {
-    i18n.changeLanguage(code);
+    void i18n.changeLanguage(code);
     setIsOpen(false);
   };
 

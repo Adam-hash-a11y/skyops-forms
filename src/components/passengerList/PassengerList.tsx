@@ -93,7 +93,7 @@ export const PassengerList = () => {
         setIsLoading(false);
       }
     };
-    fetchPassengers();
+    void fetchPassengers();
   }, []);
 
   const handleOpenTicketCreateModal = (passportNumber: string) => {

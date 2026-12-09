@@ -1,4 +1,4 @@
-import validator from "validator";
+import isISO8601 from "validator/es/lib/isISO8601";
 import i18n from "../i18n/i18n";
 
 export const isValidFlightNumber = (value: string): string =>
@@ -30,10 +30,10 @@ export const isValidStatus = (value: string): string =>
   value === "" ? i18n.t("validation.flight.status") : "";
 
 export const isValidDepartureTime = (value: string): string =>
-  validator.isISO8601(value) ? "" : i18n.t("validation.flight.departureTime");
+  isISO8601(value) ? "" : i18n.t("validation.flight.departureTime");
 
 export const isValidArrivalTime = (value: string): string =>
-  validator.isISO8601(value) ? "" : i18n.t("validation.flight.arrivalTime");
+  isISO8601(value) ? "" : i18n.t("validation.flight.arrivalTime");
 
 export const isDepartureBeforeArrival = (
   departureTime: string,

@@ -13,7 +13,10 @@ import {
   searchFlights,
   updateFlight,
 } from "../../src/service/flightService";
-import { FlightStatus } from "../../src/types/flightTypes";
+import {
+  FlightStatus,
+  type FlightFormData,
+} from "../../src/types/flightTypes";
 
 const apiFlight = {
   _id: "f1",
@@ -105,20 +108,21 @@ describe("flightService", () => {
     it("should call POST /flights with a lowercase status and the seats as numbers", async () => {
       //ARRANGE
       vi.mocked(api.post).mockResolvedValue({ data: {} });
+      const data: FlightFormData = {
+        flightNumber: "SKYOPS-105",
+        airline: "SkyOps Air",
+        origin: "TUN",
+        destination: "FRA",
+        departureTime: "2026-06-01T08:00",
+        arrivalTime: "2026-06-01T10:00",
+        status: FlightStatus.SCHEDULED,
+        firstSeats: "10",
+        businessSeats: "20",
+        economySeats: "100",
+      };
 
       //ACT
-      await createFlight(
-        "SKYOPS-105",
-        "SkyOps Air",
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        FlightStatus.SCHEDULED,
-        "10",
-        "20",
-        "100",
-      );
+      await createFlight(data);
 
       //ASSERT
       expect(api.post).toHaveBeenCalledTimes(1);
@@ -140,17 +144,18 @@ describe("flightService", () => {
     it("should call PATCH /flights/SKYOPS-105 with a body that has no flight number and no seats", async () => {
       //ARRANGE
       vi.mocked(api.patch).mockResolvedValue({ data: {} });
+      const data: FlightFormData = {
+        flightNumber: "SKYOPS-105",
+        airline: "SkyOps Air",
+        origin: "TUN",
+        destination: "FRA",
+        departureTime: "2026-06-01T08:00",
+        arrivalTime: "2026-06-01T10:00",
+        status: FlightStatus.DELAYED,
+      };
 
       //ACT
-      await updateFlight(
-        "SKYOPS-105",
-        "SkyOps Air",
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        FlightStatus.DELAYED,
-      );
+      await updateFlight(data);
 
       //ASSERT
       expect(api.patch).toHaveBeenCalledTimes(1);

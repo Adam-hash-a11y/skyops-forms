@@ -4,6 +4,7 @@ import {
   mapFlightToApi,
   mapFlightUpdateToApi,
 } from "../../src/mappers/flightMapper";
+import { FlightStatus, type FlightFormData } from "../../src/types/flightTypes";
 
 const apiFlight = {
   _id: "abc123",
@@ -17,6 +18,19 @@ const apiFlight = {
   status: "scheduled",
   totalSeats: 150,
   bookedSeats: 12,
+};
+
+const flightForm: FlightFormData = {
+  flightNumber: "SKYOPS-105",
+  airline: "SkyOps Air",
+  origin: "TUN",
+  destination: "FRA",
+  departureTime: "2026-06-01T08:00",
+  arrivalTime: "2026-06-01T10:00",
+  status: FlightStatus.DELAYED,
+  firstSeats: "10",
+  businessSeats: "20",
+  economySeats: "120",
 };
 
 describe("flightMapper", () => {
@@ -67,22 +81,10 @@ describe("flightMapper", () => {
   describe("mapFlightToApi", () => {
     it("should build the API object with route, schedule and a lowercase status", () => {
       //ARRANGE
-      const flightNumber = "SKYOPS-105";
-      const airline = "SkyOps Air";
+      const data = flightForm;
 
       //ACT
-      const result = mapFlightToApi(
-        flightNumber,
-        airline,
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Delayed",
-        "10",
-        "20",
-        "120",
-      );
+      const result = mapFlightToApi(data);
 
       //ASSERT
       expect(result).toEqual({
@@ -102,23 +104,16 @@ describe("flightMapper", () => {
 
     it("should turn the 3 seat texts into numbers", () => {
       //ARRANGE
-      const firstSeats = "10";
-      const businessSeats = "20";
-      const economySeats = "120";
+      const data: FlightFormData = {
+        ...flightForm,
+        status: FlightStatus.SCHEDULED,
+        firstSeats: "10",
+        businessSeats: "20",
+        economySeats: "120",
+      };
 
       //ACT
-      const result = mapFlightToApi(
-        "SKYOPS-105",
-        "SkyOps Air",
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Scheduled",
-        firstSeats,
-        businessSeats,
-        economySeats,
-      );
+      const result = mapFlightToApi(data);
 
       //ASSERT
       expect(result.firstSeats).toBe(10);
@@ -130,17 +125,13 @@ describe("flightMapper", () => {
   describe("mapFlightUpdateToApi", () => {
     it("should build the update object without flight number and seats", () => {
       //ARRANGE
-      const airline = "SkyOps Air";
+      const data: FlightFormData = {
+        ...flightForm,
+        status: FlightStatus.CANCELLED,
+      };
 
       //ACT
-      const result = mapFlightUpdateToApi(
-        airline,
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Cancelled",
-      );
+      const result = mapFlightUpdateToApi(data);
 
       //ASSERT
       expect(result).toEqual({

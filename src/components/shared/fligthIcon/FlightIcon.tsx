@@ -5,6 +5,7 @@ export const FlightIcon = () => (
     height="32"
     fill="none"
     viewBox="0 0 372 32"
+    aria-hidden="true"
   >
     <path
       stroke="#D9DCE8"
