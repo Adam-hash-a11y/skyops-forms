@@ -323,18 +323,18 @@ describe("FlightsList", () => {
         ).not.toBeInTheDocument();
       });
       expect(createFlight).toHaveBeenCalledTimes(1);
-      expect(createFlight).toHaveBeenCalledWith(
-        "SKYOPS-500",
-        "SkyOps Air",
-        "TUN",
-        "MUC",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Scheduled",
-        "10",
-        "20",
-        "120",
-      );
+      expect(createFlight).toHaveBeenCalledWith({
+        flightNumber: "SKYOPS-500",
+        airline: "SkyOps Air",
+        origin: "TUN",
+        destination: "MUC",
+        departureTime: "2026-06-01T08:00",
+        arrivalTime: "2026-06-01T10:00",
+        status: "Scheduled",
+        firstSeats: "10",
+        businessSeats: "20",
+        economySeats: "120",
+      });
       expect(toast.success).toHaveBeenCalledWith("Flight created");
       expect(screen.getAllByTestId("flight-card")).toHaveLength(4);
       expect(screen.getByTestId("flights-subtitle")).toHaveTextContent(
@@ -451,15 +451,18 @@ describe("FlightsList", () => {
         ).not.toBeInTheDocument();
       });
       expect(updateFlight).toHaveBeenCalledTimes(1);
-      expect(updateFlight).toHaveBeenCalledWith(
-        "SKYOPS-105",
-        "Jet Air Plus",
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Scheduled",
-      );
+      expect(updateFlight).toHaveBeenCalledWith({
+        flightNumber: "SKYOPS-105",
+        airline: "Jet Air Plus",
+        origin: "TUN",
+        destination: "FRA",
+        departureTime: "2026-06-01T08:00",
+        arrivalTime: "2026-06-01T10:00",
+        status: "Scheduled",
+        firstSeats: "0",
+        businessSeats: "0",
+        economySeats: "0",
+      });
       expect(createFlight).not.toHaveBeenCalled();
       expect(toast.success).toHaveBeenCalledWith("Flight updated");
       expect(screen.getAllByTestId("flight-card")[0]).toHaveTextContent(
