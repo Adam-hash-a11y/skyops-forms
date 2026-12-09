@@ -103,7 +103,7 @@ export const FlightDetailsPage = () => {
         setIsLoading(false);
       }
     };
-    fetchFlight();
+    void fetchFlight();
   }, [flightNumber]);
 
   useEffect(() => {
@@ -117,7 +117,7 @@ export const FlightDetailsPage = () => {
         toast.error((error as Error).message);
       }
     };
-    fetchTickets();
+    void fetchTickets();
   }, [flight]);
 
   const handleOpenCancelModal = useCallback((ticketId: string) => {
