@@ -244,18 +244,18 @@ describe("FlightFormModal", () => {
 
       //ASSERT
       expect(handleSave).toHaveBeenCalledTimes(1);
-      expect(handleSave).toHaveBeenCalledWith(
-        "SKYOPS-105",
-        "SkyOps Air",
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Scheduled",
-        "10",
-        "20",
-        "120",
-      );
+      expect(handleSave).toHaveBeenCalledWith({
+        flightNumber: "SKYOPS-105",
+        airline: "SkyOps Air",
+        origin: "TUN",
+        destination: "FRA",
+        departureTime: "2026-06-01T08:00",
+        arrivalTime: "2026-06-01T10:00",
+        status: "Scheduled",
+        firstSeats: "10",
+        businessSeats: "20",
+        economySeats: "120",
+      });
     });
 
     it("should send the prefilled values when the user saves an edited flight", async () => {
@@ -276,18 +276,18 @@ describe("FlightFormModal", () => {
 
       //ASSERT
       expect(handleSave).toHaveBeenCalledTimes(1);
-      expect(handleSave).toHaveBeenCalledWith(
-        "SKYOPS-105",
-        "SkyOps Air",
-        "TUN",
-        "FRA",
-        "2026-06-01T08:00",
-        "2026-06-01T10:00",
-        "Delayed",
-        "0",
-        "0",
-        "0",
-      );
+      expect(handleSave).toHaveBeenCalledWith({
+        flightNumber: "SKYOPS-105",
+        airline: "SkyOps Air",
+        origin: "TUN",
+        destination: "FRA",
+        departureTime: "2026-06-01T08:00",
+        arrivalTime: "2026-06-01T10:00",
+        status: "Delayed",
+        firstSeats: "0",
+        businessSeats: "0",
+        economySeats: "0",
+      });
     });
 
     it("should not call handleSave when Create flight is disabled", async () => {
