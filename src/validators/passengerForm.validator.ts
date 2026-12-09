@@ -1,4 +1,5 @@
-import validator from "validator";
+import isEmail from "validator/es/lib/isEmail";
+import isISO8601 from "validator/es/lib/isISO8601";
 import i18n from "../i18n/i18n";
 
 export const isValidFirstname = (value: string): string =>
@@ -14,7 +15,7 @@ export const isValidNationality = (value: string): string =>
   value.length > 0 ? "" : i18n.t("validation.passenger.nationality");
 
 export const isValidDateOfBirth = (value: string): string => {
-  if (!validator.isISO8601(value)) {
+  if (!isISO8601(value)) {
     return i18n.t("validation.passenger.dateOfBirthInvalid");
   }
 
@@ -28,7 +29,7 @@ export const isValidDateOfBirth = (value: string): string => {
 };
 
 export const isValidEmail = (value: string): string =>
-  validator.isEmail(value) ? "" : i18n.t("validation.passenger.email");
+  isEmail(value) ? "" : i18n.t("validation.passenger.email");
 
 export const isValidPhoneNumber = (value: string): string =>
   value.length >= 8 ? "" : i18n.t("validation.passenger.phoneNumber");
