@@ -156,7 +156,7 @@ export const TicketFormModal: React.FunctionComponent<Props> = ({
         toast.error((error as Error).message);
       }
     };
-    fetchFlights();
+    void fetchFlights();
   }, []);
 
   useEffect(() => {
@@ -168,7 +168,7 @@ export const TicketFormModal: React.FunctionComponent<Props> = ({
         toast.error((error as Error).message);
       }
     };
-    fetchPassengers();
+    void fetchPassengers();
   }, []);
 
   useEffect(() => {
@@ -189,7 +189,7 @@ export const TicketFormModal: React.FunctionComponent<Props> = ({
       }
     };
     if (state.flightNumber !== "") {
-      fetchSeats();
+      void fetchSeats();
     }
 
     return () => {
