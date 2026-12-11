@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: "http://localhost:5100/api",
+  baseURL: "https://sky-ops-mu.vercel.app/api",
 });
 
 api.interceptors.response.use(
