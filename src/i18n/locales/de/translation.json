@@ -13,11 +13,27 @@
   "app": {
     "connecting": "Verbindung wird hergestellt..."
   },
+  "auth": {
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen",
+    "welcomeTitle": "Flugbetrieb an einem Ort",
+    "welcomeText": "Verwalten Sie Flüge, Passagiere und Ticketbuchungen mit SkyOps.",
+    "loginTitle": "Willkommen zurück",
+    "loginSubtitle": "Melden Sie sich an, um Ihre Flüge zu verwalten",
+    "loginButton": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "registerTitle": "Konto erstellen",
+    "registerSubtitle": "Dauert weniger als eine Minute",
+    "registerButton": "Registrieren",
+    "haveAccount": "Schon registriert?"
+  },
   "header": {
     "flights": "Flüge",
     "passengers": "Passagiere",
     "tickets": "Tickets",
-    "language": "Sprache"
+    "language": "Sprache",
+    "logout": "Abmelden"
   },
   "entity": {
     "flight": "Flug",
@@ -66,7 +82,8 @@
     "ticketBooked": "Ticket gebucht",
     "ticketCancelled": "Ticket storniert",
     "flightOrPassengerNotFound": "Flug oder Passagier nicht gefunden",
-    "selectFlightOrPassenger": "Wählen Sie zuerst einen Flug oder einen Passagier aus"
+    "selectFlightOrPassenger": "Wählen Sie zuerst einen Flug oder einen Passagier aus",
+    "registered": "Konto erstellt, Sie können sich jetzt anmelden"
   },
   "flightCard": {
     "seatsBooked": "Gebuchte Sitze",
@@ -217,6 +234,10 @@
     "booked": "Gebucht am"
   },
   "validation": {
+    "user": {
+      "email": "E-Mail muss gültig sein",
+      "password": "Das Passwort muss mindestens 8 Zeichen haben"
+    },
     "flight": {
       "flightNumber": "Die Flugnummer muss mit SKYOPS-XXX beginnen",
       "airline": "Die Fluggesellschaft muss mindestens 5 Zeichen haben",
