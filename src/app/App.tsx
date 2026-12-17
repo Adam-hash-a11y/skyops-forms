@@ -1,41 +1,43 @@
 import { Routes, Route } from "react-router-dom";
-import { FlightForm } from "../components/flightForm/FlightForm";
-import { PassengerForm } from "../components/passengerForm/PassengerForm";
 import { NotFound } from "../components/notFound/NotFound";
 import { RootLayout } from "../components/rootLayout/RootLayout";
-import { Home } from "../components/home/Home";
+import { ProtectedRoute } from "../components/protectedRoute/ProtectedRoute";
+import { WelcomePage } from "../components/welcomePage/WelcomePage";
+import { LoginPage } from "../components/loginPage/LoginPage";
+import { RegisterPage } from "../components/registerPage/RegisterPage";
 import { FlightsList } from "../components/flighList/FlightList";
-import { createGlobalStyle } from "styled-components";
 import { PassengerList } from "../components/passengerList/PassengerList";
-import { DummyData } from "../components/dummyData/DummyData";
+import { GlobalStyle } from "./GlobalStyle";
+import { TicketList } from "../components/ticketList/TicketList";
+import { FlightDetailsPage } from "../components/flightDetailsPage/FlightDetailsPage";
+import { PassengerDetailsPage } from "../components/passengerDetailsPage/PassengerDetailsPage";
+import { StyledToastContainer } from "../components/shared/styledToastContainer/StyledToastContainer";
 
-const GlobalStyle = createGlobalStyle`
-  * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-  }
-
-  body {
-    font-family: "Inter", system-ui, sans-serif;
-    background-color: #f4f3fb;
-    color: #1e1b2e;
-  }
-`;
 export const App = () => {
   return (
     <>
+      <StyledToastContainer position="top-right" autoClose={3200} />
       <GlobalStyle />
       <Routes>
-        <Route element={<RootLayout />}>
-          <Route index element={<Home />} />
-          <Route path="flight" element={<FlightForm />} />
-          <Route path="dummydata" element={<DummyData />} />
-          <Route path="passenger" element={<PassengerForm />} />
-          <Route path="flights" element={<FlightsList />} />
-          <Route path="passengers" element={<PassengerList />} />
-          <Route path="*" element={<NotFound />} />
+        <Route path="/" element={<WelcomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<RootLayout />}>
+            <Route path="flights" element={<FlightsList />} />
+            <Route
+              path="flights/:flightNumber"
+              element={<FlightDetailsPage />}
+            />
+            <Route path="passengers" element={<PassengerList />} />
+            <Route
+              path="passengers/:passportNumber"
+              element={<PassengerDetailsPage />}
+            />
+            <Route path="tickets" element={<TicketList />} />
+          </Route>
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

@@ -1,8 +1,36 @@
 import axios from "axios";
+import { getToken, removeToken } from "./tokenStorage";
 
 export const api = axios.create({
-  baseURL: "http://localhost:5100/api",
+  baseURL: "https://sky-ops-mu.vercel.app/api",
 });
 
-api.defaults.headers.common.Authorization =
-  "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoic2t5b3BzIiwiaWF0IjoxNzg3MDYxOTA3LCJleHAiOjE3ODcwNjU1MDd9.js9CaUEWY-vaR-x2OjoBLqntdS1Opyii7kRgXhnLdVQ";
+api.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) {
+    config.headers.Authorization = "Bearer " + token;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (axios.isAxiosError<{ message: string }>(error)) {
+      if (error.response) {
+        const status = error.response.status;
+        const url = error.config?.url ?? "";
+        const isAuthRequest = url === "/login" || url === "/register";
+
+        if ((status === 401 || status === 403) && !isAuthRequest) {
+          removeToken();
+          window.location.assign("/login");
+        }
+        error.message = error.response.data?.message ?? error.message;
+      } else {
+        error.message = "Server not reachable";
+      }
+    }
+    return Promise.reject(error);
+  },
+);
