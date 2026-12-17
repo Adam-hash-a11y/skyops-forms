@@ -21,7 +21,7 @@ describe("NotFound", () => {
       expect(title).toHaveTextContent("404 - Page Not Found");
     });
 
-    it("should show a Back to Home link that points to the flights page", () => {
+    it("should show a Back to Home link that points to the welcome page", () => {
       //ARRANGE
       render(
         <MemoryRouter>
@@ -34,7 +34,7 @@ describe("NotFound", () => {
 
       //ASSERT
       expect(link).toHaveTextContent("Back to Home");
-      expect(link).toHaveAttribute("href", "/flights");
+      expect(link).toHaveAttribute("href", "/");
     });
   });
 });
