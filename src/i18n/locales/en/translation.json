@@ -13,11 +13,27 @@
   "app": {
     "connecting": "Connecting..."
   },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "welcomeTitle": "Flight operations, in one place",
+    "welcomeText": "Manage flights, passengers and ticket bookings with SkyOps.",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Log in to manage your flights",
+    "loginButton": "Log in",
+    "noAccount": "No account yet?",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "It takes less than a minute",
+    "registerButton": "Register",
+    "haveAccount": "Already registered?"
+  },
   "header": {
     "flights": "Flights",
     "passengers": "Passengers",
     "tickets": "Tickets",
-    "language": "Language"
+    "language": "Language",
+    "logout": "Log out"
   },
   "entity": {
     "flight": "flight",
@@ -66,7 +82,8 @@
     "ticketBooked": "Ticket booked",
     "ticketCancelled": "Ticket cancelled",
     "flightOrPassengerNotFound": "Flight or passenger not found",
-    "selectFlightOrPassenger": "Select a flight or passenger first"
+    "selectFlightOrPassenger": "Select a flight or passenger first",
+    "registered": "Account created, you can log in now"
   },
   "flightCard": {
     "seatsBooked": "Seats booked",
@@ -217,6 +234,10 @@
     "booked": "Booked"
   },
   "validation": {
+    "user": {
+      "email": "Email must be valid",
+      "password": "Password must be at least 8 characters"
+    },
     "flight": {
       "flightNumber": "Flight number must start with SKYOPS-XXX",
       "airline": "Airline must be at least 5 characters",
