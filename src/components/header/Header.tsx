@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { LuPlane } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 import { GB, FR, DE } from "country-flag-icons/react/3x2";
 import { theme } from "../../theme/theme";
+import { removeToken } from "../../service/tokenStorage";
 
 const languages = [
   { code: "en", Flag: GB },
@@ -68,9 +69,25 @@ const StyledLink = styled(Link)`
   }
 `;
 
+const LogoutButton = styled.button`
+  margin-left: auto;
+  height: 32px;
+  padding: 0 ${theme.spacing[12]};
+  border: none;
+  background-color: transparent;
+  color: ${theme.colors.header.link};
+  font-family: inherit;
+  font-size: ${theme.fontSizes.sm};
+  font-weight: ${theme.fontWeights.semibold};
+  cursor: pointer;
+
+  &:hover {
+    color: ${theme.colors.background.paper};
+  }
+`;
+
 const LanguageWrapper = styled.div`
   position: relative;
-  margin-left: auto;
 `;
 
 const LanguageButton = styled.button`
@@ -144,6 +161,7 @@ const LanguageOption = styled.button`
 
 export const Header = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -154,6 +172,11 @@ export const Header = () => {
   const handleLanguageChange = (code: string) => {
     void i18n.changeLanguage(code);
     setIsOpen(false);
+  };
+
+  const handleLogout = () => {
+    removeToken();
+    void navigate("/");
   };
 
   return (
@@ -190,6 +213,14 @@ export const Header = () => {
             {t("header.tickets")}
           </StyledLink>
         </LinkGroup>
+
+        <LogoutButton
+          data-testid="header-logout-button"
+          type="button"
+          onClick={handleLogout}
+        >
+          {t("header.logout")}
+        </LogoutButton>
 
         <LanguageWrapper>
           <LanguageButton
