@@ -13,11 +13,27 @@
   "app": {
     "connecting": "Connexion en cours..."
   },
+  "auth": {
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHint": "8 caractères minimum",
+    "welcomeTitle": "Les opérations aériennes, au même endroit",
+    "welcomeText": "Gérez vols, passagers et réservations de billets avec SkyOps.",
+    "loginTitle": "Bon retour",
+    "loginSubtitle": "Connectez-vous pour gérer vos vols",
+    "loginButton": "Se connecter",
+    "noAccount": "Pas encore de compte ?",
+    "registerTitle": "Créez votre compte",
+    "registerSubtitle": "Cela prend moins d'une minute",
+    "registerButton": "S'inscrire",
+    "haveAccount": "Déjà inscrit ?"
+  },
   "header": {
     "flights": "Vols",
     "passengers": "Passagers",
     "tickets": "Billets",
-    "language": "Langue"
+    "language": "Langue",
+    "logout": "Se déconnecter"
   },
   "entity": {
     "flight": "vol",
@@ -66,7 +82,8 @@
     "ticketBooked": "Billet réservé",
     "ticketCancelled": "Billet annulé",
     "flightOrPassengerNotFound": "Vol ou passager introuvable",
-    "selectFlightOrPassenger": "Sélectionnez d'abord un vol ou un passager"
+    "selectFlightOrPassenger": "Sélectionnez d'abord un vol ou un passager",
+    "registered": "Compte créé, vous pouvez vous connecter"
   },
   "flightCard": {
     "seatsBooked": "Sièges réservés",
@@ -217,6 +234,10 @@
     "booked": "Réservé le"
   },
   "validation": {
+    "user": {
+      "email": "L'e-mail doit être valide",
+      "password": "Le mot de passe doit contenir au moins 8 caractères"
+    },
     "flight": {
       "flightNumber": "Le numéro de vol doit commencer par SKYOPS-XXX",
       "airline": "La compagnie aérienne doit contenir au moins 5 caractères",
