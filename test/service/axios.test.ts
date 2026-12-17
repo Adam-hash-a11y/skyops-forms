@@ -1,10 +1,60 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AxiosError } from "axios";
 import "@testing-library/jest-dom/vitest";
 
-import { api, loginToApi } from "../../src/service/axios";
+import { api } from "../../src/service/axios";
+import { getToken, saveToken } from "../../src/service/tokenStorage";
 
 describe("axios", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  describe("request interceptor", () => {
+    it("should send the saved token as a Bearer header", async () => {
+      //ARRANGE
+      saveToken("abc123");
+      const adapter = vi.fn(async (config) => ({
+        data: { ok: true },
+        status: 200,
+        statusText: "OK",
+        headers: {},
+        config,
+      }));
+      api.defaults.adapter = adapter;
+
+      //ACT
+      await api.get("/flights");
+
+      //ASSERT
+      expect(adapter.mock.calls[0][0].headers.get("Authorization")).toBe(
+        "Bearer abc123",
+      );
+    });
+
+    it("should send no Authorization header when there is no token", async () => {
+      //ARRANGE
+      const adapter = vi.fn(async (config) => ({
+        data: { ok: true },
+        status: 200,
+        statusText: "OK",
+        headers: {},
+        config,
+      }));
+      api.defaults.adapter = adapter;
+
+      //ACT
+      await api.get("/flights");
+
+      //ASSERT
+      expect(adapter.mock.calls[0][0].headers.get("Authorization")).toBeFalsy();
+    });
+  });
+
   describe("response interceptor", () => {
     it("should pass a successful response through unchanged", async () => {
       //ARRANGE
@@ -86,30 +136,63 @@ describe("axios", () => {
       //ASSERT
       await expect(promise).rejects.toThrow("Server not reachable");
     });
-  });
 
-  describe("loginToApi", () => {
-    it("should call GET /login and send the token as a Bearer header on the next request", async () => {
+    it("should remove the token and go to /login when a protected request gets 401", async () => {
       //ARRANGE
-      const adapter = vi.fn(async (config) => ({
-        data: { token: "abc123" },
-        status: 200,
-        statusText: "OK",
-        headers: {},
-        config,
-      }));
-      api.defaults.adapter = adapter;
+      const assign = vi.fn();
+      vi.stubGlobal("location", { ...window.location, assign });
+      saveToken("expired");
+      api.defaults.adapter = async (config) => {
+        throw new AxiosError(
+          "Request failed",
+          "ERR_BAD_REQUEST",
+          config,
+          null,
+          {
+            data: { message: "Unauthorized" },
+            status: 401,
+            statusText: "Unauthorized",
+            headers: {},
+            config,
+          },
+        );
+      };
 
       //ACT
-      await loginToApi();
-      await api.get("/flights");
+      const promise = api.get("/flights");
 
       //ASSERT
-      expect(adapter).toHaveBeenCalledTimes(2);
-      expect(adapter.mock.calls[0][0].url).toBe("/login");
-      expect(adapter.mock.calls[1][0].headers.get("Authorization")).toBe(
-        "Bearer abc123",
-      );
+      await expect(promise).rejects.toThrow("Unauthorized");
+      expect(getToken()).toBeNull();
+      expect(assign).toHaveBeenCalledWith("/login");
+    });
+
+    it("should not redirect when the login request itself fails", async () => {
+      //ARRANGE
+      const assign = vi.fn();
+      vi.stubGlobal("location", { ...window.location, assign });
+      api.defaults.adapter = async (config) => {
+        throw new AxiosError(
+          "Request failed",
+          "ERR_BAD_REQUEST",
+          config,
+          null,
+          {
+            data: { message: "Invalid credentials" },
+            status: 401,
+            statusText: "Unauthorized",
+            headers: {},
+            config,
+          },
+        );
+      };
+
+      //ACT
+      const promise = api.post("/login", { email: "a", password: "b" });
+
+      //ASSERT
+      await expect(promise).rejects.toThrow("Invalid credentials");
+      expect(assign).not.toHaveBeenCalled();
     });
   });
 });
