@@ -24,7 +24,7 @@ export const NotFound = () => {
   return (
     <Wrapper>
       <Title data-testid="not-found-title">{t("notFound.title")}</Title>
-      <StyledLink data-testid="not-found-link" to="/flights">
+      <StyledLink data-testid="not-found-link" to="/">
         {t("notFound.back")}
       </StyledLink>
     </Wrapper>

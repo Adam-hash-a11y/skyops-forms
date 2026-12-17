@@ -13,10 +13,7 @@ import {
   searchFlights,
   updateFlight,
 } from "../../src/service/flightService";
-import {
-  FlightStatus,
-  type FlightFormData,
-} from "../../src/types/flightTypes";
+import { FlightStatus, type FlightFormData } from "../../src/types/flightTypes";
 
 const apiFlight = {
   _id: "f1",

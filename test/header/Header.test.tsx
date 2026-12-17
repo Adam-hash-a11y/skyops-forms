@@ -1,10 +1,11 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, afterEach } from "vitest";
+import { describe, expect, it, afterEach, beforeEach } from "vitest";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import i18n from "i18next";
 import "@testing-library/jest-dom/vitest";
 import { Header } from "../../src/components/header/Header";
+import { getToken, saveToken } from "../../src/service/tokenStorage";
 
 describe("Header", () => {
   afterEach(async () => {
@@ -212,6 +213,51 @@ describe("Header", () => {
       expect(
         screen.queryByTestId("header-language-dropdown"),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("logout", () => {
+    beforeEach(() => {
+      localStorage.clear();
+      saveToken("abc123");
+    });
+
+    it("should show the logout button", () => {
+      //ARRANGE
+      render(
+        <MemoryRouter initialEntries={["/flights"]}>
+          <Header />
+        </MemoryRouter>,
+      );
+
+      //ACT
+      const button = screen.getByTestId("header-logout-button");
+
+      //ASSERT
+      expect(button).toHaveTextContent(i18n.t("header.logout"));
+    });
+
+    it("should remove the token and open the welcome page when the user clicks logout", async () => {
+      //ARRANGE
+      const user = userEvent.setup();
+      render(
+        <MemoryRouter initialEntries={["/flights"]}>
+          <Routes>
+            <Route path="/flights" element={<Header />} />
+            <Route
+              path="/"
+              element={<div data-testid="welcome-page">Welcome</div>}
+            />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      //ACT
+      await user.click(screen.getByTestId("header-logout-button"));
+
+      //ASSERT
+      expect(await screen.findByTestId("welcome-page")).toBeInTheDocument();
+      expect(getToken()).toBeNull();
     });
   });
 });
