@@ -4,9 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import i18n from "i18next";
 import "@testing-library/jest-dom/vitest";
-import { toast } from "react-toastify";
 import { App } from "../../src/app/App";
-import { loginToApi } from "../../src/service/axios";
 import { getFlight, getFlights } from "../../src/service/flightService";
 import {
   getPassenger,
@@ -17,10 +15,10 @@ import {
   getTicketsByFlight,
   getTicketsByPassenger,
 } from "../../src/service/ticketService";
+import { getToken, saveToken } from "../../src/service/tokenStorage";
 import { FlightStatus } from "../../src/types/flightTypes";
 import { TicketClass, TicketStatus } from "../../src/types/ticketTypes";
 
-vi.mock("../../src/service/axios");
 vi.mock("../../src/service/flightService");
 vi.mock("../../src/service/passengerService");
 vi.mock("../../src/service/ticketService");
@@ -108,7 +106,7 @@ const renderAppAt = (path: string) => {
 
 describe("App", () => {
   beforeEach(() => {
-    vi.mocked(loginToApi).mockResolvedValue(undefined);
+    saveToken("test-token");
     vi.mocked(getFlights).mockResolvedValue(flights);
     vi.mocked(getFlight).mockResolvedValue(flights[0]);
     vi.mocked(getPassengers).mockResolvedValue(passengers);
@@ -120,72 +118,90 @@ describe("App", () => {
 
   afterEach(async () => {
     cleanup();
+    localStorage.clear();
     await i18n.changeLanguage("en");
   });
 
-  describe("login", () => {
-    it("should show Connecting and no header while the login is not finished", () => {
+  describe("auth", () => {
+    it("should show the welcome page without a header on the root address", async () => {
       //ARRANGE
-      vi.mocked(loginToApi).mockReturnValue(new Promise<void>(() => {}));
+      localStorage.clear();
+      renderAppAt("/");
 
       //ACT
-      renderAppAt("/flights");
+      const title = await screen.findByTestId("welcome-title");
 
       //ASSERT
-      expect(screen.getByTestId("app-connecting")).toHaveTextContent(
-        "Connecting...",
-      );
+      expect(title).toBeInTheDocument();
       expect(
         screen.queryByTestId("header-link-flights"),
       ).not.toBeInTheDocument();
-      expect(getFlights).not.toHaveBeenCalled();
     });
 
-    it("should show the app with the header and the flights once the login works", async () => {
+    it("should show the login form on /login", async () => {
       //ARRANGE
+      localStorage.clear();
+      renderAppAt("/login");
+
+      //ACT
+      const form = await screen.findByTestId("auth-form");
+
+      //ASSERT
+      expect(form).toBeInTheDocument();
+    });
+
+    it("should show the register form on /register", async () => {
+      //ARRANGE
+      localStorage.clear();
+      renderAppAt("/register");
+
+      //ACT
+      const form = await screen.findByTestId("auth-form");
+
+      //ASSERT
+      expect(form).toBeInTheDocument();
+    });
+
+    it("should show the 404 page and not load flights when there is no token", async () => {
+      //ARRANGE
+      localStorage.clear();
       renderAppAt("/flights");
 
       //ACT
-      const cards = await screen.findAllByTestId("flight-card");
+      const title = await screen.findByTestId("not-found-title");
 
       //ASSERT
-      expect(loginToApi).toHaveBeenCalledTimes(1);
-      expect(cards).toHaveLength(2);
-      expect(screen.queryByTestId("app-connecting")).not.toBeInTheDocument();
-      expect(screen.getByTestId("header-link-flights")).toHaveClass("active");
+      expect(title).toBeInTheDocument();
+      expect(screen.queryAllByTestId("flight-card")).toHaveLength(0);
+      expect(getFlights).not.toHaveBeenCalled();
     });
 
-    it("should show the backend message and stay on Connecting when the login fails", async () => {
+    it("should remove the token and show the welcome page when the user clicks logout", async () => {
       //ARRANGE
-      vi.mocked(loginToApi).mockRejectedValue(
-        new Error("Server not reachable"),
-      );
+      const user = userEvent.setup();
+      renderAppAt("/flights");
+      await screen.findAllByTestId("flight-card");
 
       //ACT
-      renderAppAt("/flights");
+      await user.click(screen.getByTestId("header-logout-button"));
 
       //ASSERT
-      await waitFor(() => {
-        expect(toast.error).toHaveBeenCalledWith("Server not reachable");
-      });
-      expect(screen.getByTestId("app-connecting")).toBeInTheDocument();
-      expect(
-        screen.queryByTestId("header-link-flights"),
-      ).not.toBeInTheDocument();
-      expect(getFlights).not.toHaveBeenCalled();
+      expect(await screen.findByTestId("welcome-title")).toBeInTheDocument();
+      expect(getToken()).toBeNull();
     });
   });
 
   describe("routes", () => {
-    it("should show the flights page on the root address", async () => {
+    it("should show the flights page with the header on /flights", async () => {
       //ARRANGE
-      renderAppAt("/");
+      renderAppAt("/flights");
 
       //ACT
       const cards = await screen.findAllByTestId("flight-card");
 
       //ASSERT
       expect(cards).toHaveLength(2);
+      expect(screen.getByTestId("header-link-flights")).toHaveClass("active");
     });
 
     it("should show the passengers page on /passengers and highlight Passengers", async () => {
@@ -217,7 +233,7 @@ describe("App", () => {
       expect(screen.getByTestId("header-link-tickets")).toHaveClass("active");
     });
 
-    it("should show the 404 page inside the layout on an unknown address", async () => {
+    it("should show the 404 page without the header on an unknown address", async () => {
       //ARRANGE
       renderAppAt("/nowhere");
 
@@ -226,7 +242,9 @@ describe("App", () => {
 
       //ASSERT
       expect(title).toHaveTextContent("404 - Page Not Found");
-      expect(screen.getByTestId("header-link-flights")).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("header-link-flights"),
+      ).not.toBeInTheDocument();
     });
   });
 
